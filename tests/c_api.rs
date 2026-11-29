@@ -4,6 +4,16 @@ mod tests {
 
     #[test]
     fn test_c_api() {
+        // Cargo only places the cdylib at target/<profile>/ during `cargo build`,
+        // so build it explicitly before the Python script tries to load it.
+        let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".to_string());
+        let mut build = Command::new(cargo);
+        build.args(["build", "--lib"]);
+        #[cfg(not(debug_assertions))]
+        build.arg("--release");
+        let build_status = build.status().expect("Failed to run cargo build");
+        assert!(build_status.success(), "cargo build of the library failed");
+
         let mut command = Command::new("python3");
         command.arg("tests/c_api.py");
 

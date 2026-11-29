@@ -8,9 +8,9 @@ lib_path = ""
 # Check if the script was called with the "--release" argument
 print(sys.argv)
 if "--release" in sys.argv:
-    lib_path = "./target/release/deps/"
+    lib_path = "./target/release/"
 else:
-    lib_path = "./target/debug/deps/"
+    lib_path = "./target/debug/"
 
 # Check the current operating system and append the corresponding library name
 if os.name == 'nt':
